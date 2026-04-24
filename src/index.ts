@@ -2,7 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import migrate from './config/migrate';
 import notesRouter from './routes/notes';
-// import filesRouter from './routes/files';
+import filesRouter from './routes/files';
 dotenv.config();
 
 const app = express();
@@ -16,7 +16,7 @@ app.get('/health', (_req, res)=>{
 })
 
 app.use('/notes', notesRouter);
-// app.use('/files', filesRouter);
+app.use('/files', filesRouter);
 const start = async () => {
     await migrate();
     app.listen(PORT, ()=>{
